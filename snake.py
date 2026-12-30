@@ -19,7 +19,9 @@ dis_width, dis_height = 600, 400
 TOP_BAR = 40
 window = pygame.display.set_mode((dis_width, dis_height + TOP_BAR))
 pygame.display.set_caption('Heather & Max Programming：Snake Block')
-dis = pygame.Surface((dis_width, dis_height))  # the board, drawn below the score bar
+# The board, drawn below the score bar. SRCALPHA makes every pixel fully solid. Without it,
+# on Macs the pixels can end up "see-through", and text drawn on top shows up as solid boxes.
+dis = pygame.Surface((dis_width, dis_height), pygame.SRCALPHA)
 
 clock = pygame.time.Clock()
 snake_speed = 10  # moves per second
